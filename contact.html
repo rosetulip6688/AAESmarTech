@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact | AAE SmartTech LLC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+        content="Contact AAE SmartTech LLC to discuss AI and IT consulting needs." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="site-title">AAE SmartTech LLC</div>
+    <div class="tagline">AI &amp; IT Consulting for Modern, Data-Driven Organizations</div>
+
+ <nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="services.html">Services</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html">Login</a>
+  <a href="clients.html">Clients</a>
+  <a href="logout.html">Logout</a>
+</nav>
+
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <div class="hero-badge">Contact</div>
+        <h1>Let’s talk about your environment and goals.</h1>
+        <p>
+          Share a bit about your systems, current challenges, and what you’d like to achieve.
+          We’ll follow up with next steps and potential options.
+        </p>
+        <p style="font-size:0.95rem;">
+          Email: <a href="mailto:info@aaesmarttech.com">info@aaesmarttech.com</a><br />
+          Location: California, USA
+        </p>
+      </div>
+      <div class="hero-image">
+        <img src="images/contact-hero.svg" alt="Customer support and consulting illustration" />
+      </div>
+    </section>
+
+    <section>
+      <div class="grid-2">
+        <div class="form-card">
+          <h2>Send us a message</h2>
+          <!-- This is a static HTML form. Hook it to your backend or a service like Formspree. -->
+          <form method="post" action="#">
+            <div class="form-row">
+              <label for="name">Full Name</label>
+              <input type="text" id="name" name="name" required />
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" required />
+            </div>
+            <div class="form-row">
+              <label for="company">Organization / Company</label>
+              <input type="text" id="company" name="company" />
+            </div>
+            <div class="form-row">
+              <label for="message">How can we help?</label>
+              <textarea id="message" name="message" required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">Submit</button>
+          </form>
+        </div>
+
+        <div>
+          <h2>Typical topics we discuss</h2>
+          <ul>
+            <li>Performance, reliability, or outage concerns</li>
+            <li>Database or cloud migration planning</li>
+            <li>New reporting or AI analytics requirements</li>
+            <li>Health checks and security / compliance reviews</li>
+          </ul>
+
+          <div style="margin-top:18px;">
+            <div class="section-subtitle">Response time</div>
+            <p style="font-size:0.9rem;">
+              We aim to respond to new inquiries within 1–2 business days.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>© <span id="year"></span> AAE SmartTech LLC. All rights reserved.</span>
+    <span>AI &amp; IT Consulting • Based in California</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>

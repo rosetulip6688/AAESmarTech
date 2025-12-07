@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Logout | AAE SmartTech LLC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="Logout from AAE SmartTech LLC client portal." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main>
+  <div class="container" style="padding-top:60px;">
+    <p>Logging you out...</p>
+  </div>
+</main>
+
+<script>
+  // Clear the stored user and redirect to login
+  localStorage.removeItem('aae_current_user');
+  window.location.href = 'login.html';
+</script>
+</body>
+</html>

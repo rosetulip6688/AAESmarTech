@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clients | AAE SmartTech LLC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="site-title">AAE SmartTech LLC</div>
+    <div class="tagline">AI & IT Consulting for Modern, Data-Driven Organizations</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+      <a href="clients.html" class="active">Clients</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="container">
+    <section class="hero">
+      <div>
+        <div class="hero-badge">Client dashboard</div>
+        <h1 id="welcomeTitle">Welcome, client.</h1>
+        <p id="welcomeText">This page shows personalized information after a successful login.</p>
+      </div>
+      <div class="hero-image">
+        <img src="images/home-hero.svg" alt="Client dashboard" />
+      </div>
+    </section>
+
+    <section>
+      <div class="form-card">
+        <h2>Session Info (front-end demo)</h2>
+        <p><strong>User ID:</strong> <span id="userIdSpan">-</span></p>
+        <p><strong>Name:</strong> <span id="userNameSpan">-</span></p>
+        <button class="btn secondary" onclick="logout()">Logout</button>
+      </div>
+    </section>
+  </div>
+</main>
+<footer>
+  <div class="footer-inner">
+    <span>© <span id="year"></span> AAE SmartTech LLC.</span>
+    <span>AI & IT Consulting • Demo Portal</span>
+  </div>
+</footer>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const name = localStorage.getItem('aae_userName');
+  const userId = localStorage.getItem('aae_userId');
+
+  if (!name || !userId) {
+    window.location.href = 'login.html';
+  } else {
+    document.getElementById('welcomeTitle').textContent = 'Welcome, ' + name + '.';
+    document.getElementById('welcomeText').textContent =
+      'You are now logged in to the AAE SmartTech client demo portal.';
+    document.getElementById('userIdSpan').textContent = userId;
+    document.getElementById('userNameSpan').textContent = name;
+  }
+
+  function logout() {
+    localStorage.removeItem('aae_userName');
+    localStorage.removeItem('aae_userId');
+    window.location.href = 'login.html';
+  }
+</script>
+</body>
+</html>

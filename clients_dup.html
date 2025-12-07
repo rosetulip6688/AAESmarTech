@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Clients | AAE SmartTech LLC</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description"
+        content="Client dashboard for AAE SmartTech LLC." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <div class="container">
+    <div class="site-title">AAE SmartTech LLC</div>
+    <div class="tagline">AI &amp; IT Consulting for Modern, Data-Driven Organizations</div>
+
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+      <a href="clients.html" class="active">Clients</a>
+      <a href="logout.html">Logout</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-text">
+        <div class="hero-badge">Client dashboard</div>
+        <h1 id="welcomeTitle">Welcome, client.</h1>
+        <p id="welcomeSubtitle">
+          This is your client area for AAE SmartTech LLC. From here you can access
+          project information, documents, and reports (placeholder content for now).
+        </p>
+      </div>
+      <div class="hero-image">
+        <img src="images/home-hero.svg" alt="Client dashboard overview" />
+      </div>
+    </section>
+
+    <section>
+      <div class="section-subtitle">Overview</div>
+      <h2>Your portal</h2>
+      <div class="grid-2">
+        <div class="card">
+          <h3>Projects</h3>
+          <p>
+            In a full implementation, this section could list your active projects, milestones,
+            and current status.
+          </p>
+        </div>
+
+        <div class="card">
+          <h3>Documents</h3>
+          <p>
+            Here you could provide access to design documents, reports, and deliverables for
+            your engagement with AAE SmartTech LLC.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="cta-box">
+        <div>
+          <div class="section-subtitle" style="color:#bae6fd;">Next steps</div>
+          <strong>Need to update your project details?</strong>
+          <div style="font-size:0.9rem;margin-top:4px;">
+            Contact us if you’d like this portal connected to your actual systems or reports.
+          </div>
+        </div>
+        <div class="cta-actions">
+          <a href="contact.html" class="btn btn-primary">Contact support</a>
+          <a href="logout.html" class="btn btn-outline">Logout</a>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <span>© <span id="year"></span> AAE SmartTech LLC. All rights reserved.</span>
+    <span>AI &amp; IT Consulting • Based in California</span>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // Get current user from localStorage
+  const userJson = localStorage.getItem('aae_current_user');
+  if (!userJson) {
+    // Not logged in – send back to login
+    window.location.href = 'login.html';
+  } else {
+    const user = JSON.parse(userJson);
+    const name = user.name || 'client';
+
+    // Personalize the page
+    const welcomeTitle = document.getElementById('welcomeTitle');
+    const welcomeSubtitle = document.getElementById('welcomeSubtitle');
+
+    welcomeTitle.textContent = `Welcome, ${name}.`;
+    welcomeSubtitle.textContent =
+      `This is your client area, ${name}. In a full implementation, you would see your ` +
+      `projects, documents, and reports for your work with AAE SmartTech LLC.`;
+  }
+</script>
+</body>
+</html>
